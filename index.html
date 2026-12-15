@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; media-src blob:; img-src blob: data:; connect-src 'none'">
+  <title>ThumbTrace · Motion lab</title>
+  <link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+  <header><div class="bar">
+    <div class="brand"><svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10"/><path d="M6 16h5l3-8 5 18 3-10h6"/></svg>ThumbTrace</div>
+    <span class="local"><i></i> Local only</span>
+    <div class="tools">
+      <button id="demo">Demo</button>
+      <button id="open">Open trace</button>
+      <button id="load" class="primary">+ Open video</button>
+    </div>
+    <input type="file" hidden id="media" accept="video/*">
+    <input type="file" hidden id="json" accept=".json,application/json">
+  </div></header>
+  <main>
+    <div class="heading">
+      <div><div id="kind" class="eyebrow">Synthetic example</div><h1 id="title">Motion review</h1></div>
+      <div class="tools" id="exports"><button id="csv">Save CSV</button><button id="save">Save trace</button></div>
+    </div>
+    <div id="notice" role="status" hidden></div>
+    <div id="lab">
+      <section class="card viewer">
+        <div class="panelTitle"><strong id="viewtitle">Thumb positions</strong><div id="legend"><span class="right">Right</span><span class="left">Left</span></div></div>
+        <div class="stage">
+          <canvas id="screen" width="1120" height="478" aria-label="Visible thumb markers and near edge of the phone"></canvas>
+          <video id="video" muted playsinline preload="auto" hidden></video>
+        </div>
+        <div id="controls">
+          <div id="stamp"><span id="count"></span><span id="clock"></span></div>
+          <div class="transport">
+            <button aria-label="Previous frame" id="prev">←</button>
+            <button id="play">Play</button>
+            <input id="position" type="range" aria-label="Frame" min="1" value="1">
+            <button aria-label="Next frame" id="next">→</button>
+          </div>
+          <div class="graphhead"><strong>Thumb height</strong><span>Relative to the phone edge</span></div>
+          <canvas id="chart" width="1200" height="158" aria-label="Height over time for both thumbs. Select a time to seek."></canvas>
+          <div class="axis"><span>0 s</span><span id="end"></span></div>
+        </div>
+      </section>
+      <section class="card" id="results">
+        <div class="panelTitle"><strong>Review dips</strong><span id="tally"></span></div>
+        <div class="stats"><div><b id="total"></b>Included</div><div><b id="flagged"></b>Excluded</div><div><b id="rate"></b>FPS</div></div>
+        <div class="list">
+          <table><thead><tr><th>Keep</th><th>Frame</th><th>Hand</th><th>Position</th></tr></thead><tbody id="events"></tbody></table>
+          <p id="empty" hidden>No clear dips. Check the phone edge, lighting and view mode.</p>
+        </div>
+        <div id="focus"></div>
+        <div class="tools add"><span>Mark here</span><button id="addR">+ Right</button><button id="addL">+ Left</button></div>
+      </section>
+      <section class="card" id="setup" hidden>
+        <h2>Mark the phone edge</h2>
+        <p>Tap both ends of the straight edge where the thumbs disappear behind the phone. Keep the phone nearly horizontal.</p>
+        <div id="edgeText" class="mono"></div>
+        <button id="reset">Clear points</button>
+        <label>View<select id="mode"><option value="tips">Thumb tips visible</option><option value="tops">Just the tops visible</option></select></label>
+        <label>Sample rate<select id="fps"><option>24</option><option>25</option><option selected>30</option><option>50</option><option>60</option></select></label>
+        <label class="toggle"><input type="checkbox" id="mirror"> Mirrored recording</label>
+        <div class="tools"><button id="analyse" class="primary" disabled>Analyse video</button><button id="cancel">Cancel</button></div>
+        <p id="status" role="status">Use your own practice clips. Keep passwords and private messages out of recordings.</p>
+        <progress hidden id="progress" max="1" value="0"></progress>
+      </section>
+    </div>
+    <section class="card compare" id="compare">
+      <div><h2>Check your guess</h2><p>Compare a guess with your own practice phrase. These two entries stay out of exports.</p></div>
+      <label>Your guess<input type="text" id="guess" autocomplete="off" maxlength="256" placeholder="Before the reveal"></label>
+      <label>Confirmed phrase<input type="text" id="truth" autocomplete="off" maxlength="256" placeholder="Include spaces"></label>
+      <output id="match" aria-live="polite"></output>
+    </section>
+    <footer><span>ThumbTrace · 0.1.0</span><span>Movement is an estimate. A dip can be a hover, and a tap can be hidden.</span></footer>
+  </main>
+  <script src="src/tracker.js"></script>
+  <script src="src/analysis.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>
