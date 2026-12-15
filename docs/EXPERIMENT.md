@@ -19,4 +19,3 @@ Copy this file to a private directory before filling it in.
 | What to change next | |
 
 If you have independent touch timestamps, match each detected dip to at most one touch and vice versa. Set a timing tolerance before scoring. Report unmatched dips and missed touches. Without independent timestamps, leave precision and recall blank.
-

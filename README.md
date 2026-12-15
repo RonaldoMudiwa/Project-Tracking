@@ -77,4 +77,3 @@ Edit the source files and reload `index.html`. Regenerate a standalone copy unde
 ## Keep a backup
 
 The release includes a Git working tree on `main` and a portable Git bundle. If extraction drops the hidden `.git` folder, run `git clone ThumbTrace.bundle thumbtrace-restored` from the folder containing the bundle. The project has no configured remote and requires no account. Keep the private archive outside any shared repository.
-

@@ -20,4 +20,3 @@
 No account or network is needed for commits. If Git asks for an identity, configure the name and email you want for this repository. Preserve a new backup with `git bundle create ../thumbtrace-next.bundle --all` after committing. A bundle contains committed history only. Keep raw input files backed up separately.
 
 If you later decide to use a Git host, create an empty **private** repository there and add its URL as a remote in your extracted source folder. Review the entire history before pushing. Hosting requires authentication with that provider. The included workflow runs only synthetic checks.
-

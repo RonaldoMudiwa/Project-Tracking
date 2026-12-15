@@ -12,7 +12,18 @@ const noOp=()=>{};
 class Element{
   constructor(){this.children=[];this.classList={toggle:noOp};this.width=1120;this.height=478;
     this.value='';this.dataset={};this.textContent='';this.style={};this.clientHeight=240;this.scrollTop=0;}
-  getContext(){return new Proxy({},{get:(o,k)=>o[k]??noOp});}
+  getContext(){return new Proxy({
+    drawImage:(...args)=>{this.lastDraw=args;},
+    getImageData:(x,y,width,height)=>({width,height,data:new Uint8Array(width*height*4)})
+  },{get:(o,k)=>o[k]??noOp});}
+  toDataURL(){return 'data:image/jpeg;base64,';}
+  load(){}
+  removeAttribute(){}
+  addEventListener(key,handler){this[key]=handler;}
+  removeEventListener(key){delete this[key];}
+  set src(v){this.loadeddata?.();}
+  set currentTime(v){this.secs=v;this.seeked?.();}
+  get currentTime(){return this.secs||0;}
   insertRow(){const row=new Element();this.children.push(row);return row;}
   insertCell(){return this.insertRow();}
   append(node){this.children.push(node);}
@@ -23,20 +34,20 @@ class Element{
   click(){this.onclick?.();}
 }
 function app(){
-  const nodes={},downloads=[];
+  const nodes={},downloads=[],canvases=[];
   const html=read('index.html');
   for(const [,id] of html.matchAll(/\bid="([^"]+)"/g)){
     assert.equal(nodes[id],undefined,'duplicate id '+id);
     nodes[id]=new Element();
   }
-  const sandbox={document:{createElement:()=>new Element(),getElementById:id=>{
+  const sandbox={document:{createElement:tag=>{const el=new Element();if(tag==='canvas')canvases.push(el);return el;},getElementById:id=>{
     assert.ok(nodes[id],'missing element '+id);return nodes[id];
   },addEventListener:noOp},Blob,URL:{createObjectURL:blob=>downloads.push(blob),revokeObjectURL:noOp},
-    setTimeout:noOp,setInterval:noOp,clearInterval:noOp};
+    Image:class {set src(_){this.onload?.();}},setTimeout:noOp,clearTimeout:noOp,setInterval:noOp,clearInterval:noOp};
   sandbox.window=sandbox;
   vm.createContext(sandbox);
   for(const [,script] of html.matchAll(/<script src="([^"]+)"/g))vm.runInContext(read(script),sandbox);
-  return {nodes,downloads};
+  return {nodes,downloads,canvases};
 }
 test('offline controls seek, mark and export, keeping typed text private',async()=>{
   const {nodes:n,downloads}=app();
@@ -61,4 +72,19 @@ test('bad sessions do not displace an open review',async()=>{
   const {nodes:n}=app();
   await n.json.onchange({target:{files:[{size:2,text:async()=>'{}',name:'bad'}]}});
   assert.match(n.notice.textContent,/Invalid/);assert.equal(n.title.textContent,'Motion review');
+});
+test('high-resolution inputs use the same downscaled dimensions for calibration and sampling',async()=>{
+  const {nodes:n,canvases}=app();
+  Object.assign(n.video,{duration:.2,videoWidth:1280,videoHeight:960,readyState:4});
+  await n.media.onchange({target:{files:[{name:'simulated.mp4'}]}});
+  assert.equal(n.screen.width,960);assert.equal(n.screen.height,720);
+  n.screen.onclick({clientX:420,clientY:250});
+  n.screen.onclick({clientX:650,clientY:251});
+  assert.equal(n.analyse.disabled,false);
+  n.fps.value='30';n.mode.value='tips';
+  await n.analyse.onclick();
+  assert.deepEqual(canvases[0].lastDraw.slice(1),[0,0,960,720]);
+  assert.equal(n.count.textContent,'Sample 1 of 6');
+  assert.equal(n.total.textContent,0);
+  assert.match(n.notice.textContent,/lost/);
 });

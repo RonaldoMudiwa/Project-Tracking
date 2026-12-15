@@ -32,4 +32,3 @@ node scripts/replay.js second ../ThumbTrace-Private/second/original private-seco
 ```
 
 The builder embeds cropped frames and produces a private HTML file. Its offline wrapper supplies styles and arrow glyphs. Never commit a generated replay. The CLI and the browser do not need the historical measurements to analyse a new clip.
-

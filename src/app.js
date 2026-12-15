@@ -290,7 +290,7 @@
       for(let i=0;i<count;i++){
         await goTo(Math.min((i+.25)/fps,video.duration-.001));
         if(token!==run)return;
-        raw.drawImage(video,0,0);
+        raw.drawImage(video,0,0,width,height);
         const f=track(raw.getImageData(0,0,width,height),i/fps);
         s.frames.push(f);
         const p=T.pose(f.edge),w=p.scale*400,h=w*478/1120;
@@ -334,7 +334,7 @@
     }catch(err){note(err.message);}
   };
   $('load').onclick=()=>$('media').click();
-  $('media').onchange=e=>{const file=e.target.files[0];e.target.value='';if(file)prepare(file);};
+  $('media').onchange=e=>{const file=e.target.files[0];e.target.value='';if(file)return prepare(file);};
   $('demo').onclick=()=>{run++;release();demo();};
   $('prev').onclick=()=>{stop();seek(index-1);};
   $('next').onclick=()=>{stop();seek(index+1);};
