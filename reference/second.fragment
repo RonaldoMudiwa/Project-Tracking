@@ -1,0 +1,103 @@
+<div id="second-thumb-motion">
+  <style>
+    #second-thumb-motion { display: grid; gap: calc(var(--font-size-base) * .65); }
+    #second-thumb-motion .tm-frame { position: relative; width: 100%; aspect-ratio: 352/196; }
+    #second-thumb-motion .tm-frame img, #second-thumb-motion .tm-frame svg { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+    #second-thumb-motion .tm-frame svg { pointer-events: none; }
+    #second-thumb-motion .tm-hands { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: calc(var(--font-size-base) * .3); }
+    #second-thumb-motion .tm-hands > span { display: inline-flex; align-items: center; gap: calc(var(--font-size-base) * .38); }
+    #second-thumb-motion .tm-key { width: .68em; height: .68em; display: inline-block; flex: none; }
+    #second-thumb-motion .tm-r { background: var(--viz-series-1); border-radius: 50%; }
+    #second-thumb-motion .tm-l { background: var(--viz-series-2); }
+    #second-thumb-motion .tm-pick { display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: calc(var(--font-size-base) * .5); }
+    #second-thumb-motion .tm-stamp { display: flex; justify-content: space-between; align-items: baseline; }
+    #second-thumb-motion .tm-guide { stroke: var(--background); }
+    #second-thumb-motion .tm-guide, #second-thumb-motion .tm-lip { stroke-width: 1.6; fill: none; vector-effect: non-scaling-stroke; }
+    #second-thumb-motion .tm-lip { stroke: var(--foreground); }
+    #second-thumb-motion .tm-spot { stroke: var(--background); stroke-width: 2; vector-effect: non-scaling-stroke; }
+  </style>
+  <h3>Thumb movements by frame</h3>
+  <div class="tm-hands tabular-nums">
+    <span><i class="tm-key tm-r" aria-hidden="true"></i>Right thumb</span>
+    <span><i class="tm-key tm-l" aria-hidden="true"></i>Left thumb</span>
+  </div>
+  <div class="tm-frame">
+    <img data-image alt="Both hands holding the phone, seen from the camera's side">
+    <svg viewBox="0 0 352 196" role="img" aria-label="The line follows the phone edge. The circle and square estimate the visible lower edges of the right and left thumb tips.">
+      <path class="tm-guide" data-edge></path>
+      <path class="tm-lip" data-edge transform="translate(0 1.2)"></path>
+      <circle class="tm-spot" data-rdot r="3.6" fill="var(--viz-series-1)"></circle>
+      <rect class="tm-spot" data-ldot x="-3.3" y="-3.3" width="6.6" height="6.6" fill="var(--viz-series-2)"></rect>
+    </svg>
+  </div>
+  <label class="tm-stamp tabular-nums" for="tm2-index" aria-live="polite"><span data-count></span><span data-clock></span></label>
+  <div class="tm-pick">
+    <button type="button" class="btn" data-prev aria-label="Previous frame"><i data-lucide="chevron-left" aria-hidden="true"></i></button>
+    <input class="form-range" type="range" id="tm2-index" min="1" max="154" step="1" value="105">
+    <button type="button" class="btn" data-next aria-label="Next frame"><i data-lucide="chevron-right" aria-hidden="true"></i></button>
+  </div>
+  <label class="form-label" for="tm2-dips">Jump to a movement</label>
+  <select class="form-select tabular-nums" id="tm2-dips">
+    <option value="">Choose a moment</option>
+    <option value="1">0.00 s · Start</option>
+    <option value="12">0.37 s · Small right thumb dip</option>
+    <option value="20">0.63 s · Right thumb comes inwards</option>
+    <option value="29">0.93 s · Right thumb dips again</option>
+    <option value="36">1.17 s · Left thumb dips</option>
+    <option value="41">1.33 s · Right thumb near centre</option>
+    <option value="50">1.63 s · Left thumb dips</option>
+    <option value="58">1.90 s · Right thumb dips</option>
+    <option value="65">2.13 s · Left thumb hovers low</option>
+    <option value="69">2.27 s · Right thumb near centre</option>
+    <option value="77">2.53 s · Right thumb moves out</option>
+    <option value="83">2.73 s · Left thumb dips</option>
+    <option value="91">3.00 s · Left thumb dips again</option>
+    <option value="95">3.13 s · Right thumb near centre</option>
+    <option value="105">3.47 s · Right thumb far out</option>
+    <option value="113">3.73 s · Right thumb comes inwards</option>
+    <option value="121">4.00 s · Left thumb dips</option>
+    <option value="130">4.30 s · Pause</option>
+    <option value="154">5.10 s · Final frame</option>
+  </select>
+  <script>
+    (() => {
+      const root = document.getElementById('second-thumb-motion');
+      const pick = selector => root.querySelector(selector);
+      const frames = __FRAME_IMAGES__;
+      const tracking = __FRAME_NUMBERS__;
+      const index = pick('#tm2-index');
+      const moments = pick('#tm2-dips');
+      const previous = pick('[data-prev]');
+      const next = pick('[data-next]');
+      const img = pick('[data-image]');
+      function showThumb(node, position) {
+        node.setAttribute('transform', 'translate(' + position[0] + ' ' + position[1] + ')');
+      }
+      function showFrame(number) {
+        const frame = Math.max(1, Math.min(number, frames.length));
+        const time = ((frame - 1) / 30).toFixed(3);
+        const [x1, y1, x2, y2, right, left] = tracking[frame - 1];
+        img.src = 'data:image/webp;base64,' + frames[frame - 1];
+        img.alt = 'Frame ' + frame + ', both thumbs above the phone. The screen faces away from the camera.';
+        for (const line of root.querySelectorAll('[data-edge]')) {
+          line.setAttribute('d', 'M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2);
+        }
+        showThumb(pick('[data-rdot]'), right);
+        showThumb(pick('[data-ldot]'), left);
+        index.value = String(frame);
+        index.setAttribute('aria-valuetext', 'Frame ' + frame + ' of ' + frames.length + ', ' + time + ' seconds');
+        pick('[data-count]').textContent = 'Frame ' + frame + ' of ' + frames.length;
+        pick('[data-clock]').textContent = time + ' s';
+        moments.value = String(frame);
+        if (moments.selectedIndex === -1) moments.value = '';
+        previous.disabled = frame === 1;
+        next.disabled = frame === frames.length;
+      }
+      index.addEventListener('input', () => showFrame(index.valueAsNumber));
+      previous.addEventListener('click', () => showFrame(index.valueAsNumber - 1));
+      next.addEventListener('click', () => showFrame(index.valueAsNumber + 1));
+      moments.addEventListener('change', () => { if (moments.value) showFrame(Number(moments.value)); });
+      showFrame(105);
+    })();
+  </script>
+</div>
