@@ -1,4 +1,8 @@
-# ThumbTrace
+# Project Tracking
+
+Project Tracking studies human movement in consented recordings, one module at a time. It starts with typing. Handwriting, lip, eye, facial and body movement are planned next. See the [roadmap](ROADMAP.md).
+
+## Module 1: ThumbTrace
 
 An offline workbench for studying thumb movements in your own typing videos. Step through a recording, compare left and right thumb height, mark likely dips, then test your guess against the phrase you actually typed.
 
