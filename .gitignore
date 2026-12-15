@@ -33,3 +33,13 @@ coverage/
 Thumbs.db
 .vscode/
 .idea/
+
+# Extra protection if the companion archive is unpacked here.
+ThumbTrace-Private/
+original/
+answer.json
+calibration.json
+coords.json
+tracking.json
+replay.html
+*.trace.json.*

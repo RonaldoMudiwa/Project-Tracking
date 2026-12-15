@@ -96,6 +96,8 @@
       for(const k of ['R','L'])if(f[k]!==null&&(!f[k]||
         !['x','y','tip','height','depth'].every(p=>Number.isFinite(f[k][p])&&Math.abs(f[k][p])<1e6)))
         throw Error('Invalid thumb coordinates.');
+      const dx=Math.abs(f.edge[2]-f.edge[0]),dy=Math.abs(f.edge[3]-f.edge[1]);
+      if(dx<30||dy>dx*.55)throw Error('Invalid phone edge in session.');
       last=f.time;
     }
     return o;

@@ -61,7 +61,7 @@
       let best=Infinity, result;
       for(const da of angles) {
         const angle=seed.angle+da;
-        if(Math.abs(angle)>0.58) continue;
+        if(Math.abs(Math.tan(angle))>.55) continue;
         const a=scale*Math.cos(angle), b=scale*Math.sin(angle);
         for(let dy=-radius;dy<=radius;dy+=step) {
           for(let dx=-radius;dx<=radius;dx+=step) {

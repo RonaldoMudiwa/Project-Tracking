@@ -89,8 +89,12 @@
       ctx.fillStyle='#22303a';ctx.fillRect(x,y,2,2);
     }
     ctx.save();ctx.translate(w/2,h*.7);ctx.rotate(Math.atan2(y2-y1,x2-x1));
-    ctx.fillStyle='#27333e';ctx.beginPath();ctx.roundRect(-w*.3,0,.6*w,79,18);ctx.fill();
-    ctx.fillStyle='#0e161e';ctx.beginPath();ctx.roundRect(-30,34,60,12,5);ctx.fill();ctx.restore();
+    ctx.fillStyle='#27333e';ctx.beginPath();
+    if(ctx.roundRect)ctx.roundRect(-w*.3,0,.6*w,79,18);else ctx.rect(-w*.3,0,.6*w,79);
+    ctx.fill();
+    ctx.fillStyle='#0e161e';ctx.beginPath();
+    if(ctx.roundRect)ctx.roundRect(-30,34,60,12,5);else ctx.rect(-30,34,60,12);
+    ctx.fill();ctx.restore();
     for(const k of ['R','L']){
       if(!f[k])continue;
       const x=X(f[k].x),y=Y(f[k].y),sign=k==='R'?-1:1;
@@ -255,7 +259,7 @@
       $('title').textContent=file.name;$('viewtitle').textContent='First frame';
       $('status').textContent='Use your own practice clips. The browser samples at the selected rate. Use the CLI for exact frame times.';
       edge=[];firstFrame();
-    }catch(err){if(token===run){release();note(err.message);}}
+    }catch(err){if(token===run){release();if(setting)demo();note(err.message);}}
   }
   screen.onclick=e=>{
     if(!setting||busy)return;
