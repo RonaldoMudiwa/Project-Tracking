@@ -1,11 +1,15 @@
 {
-  "name": "thumbtrace",
+  "name": "project-tracking",
   "version": "0.1.0",
   "private": true,
-  "description": "Local, frame-by-frame thumb motion analysis for personal typing experiments",
+  "description": "Offline movement tracking workbench. Module 1: ThumbTrace, thumb motion in consented typing videos",
   "scripts": {
     "test": "node --test",
-    "analyse": "node scripts/analyse.js"
+    "analyse": "node scripts/analyse.js",
+    "privacy-guard": "node scripts/privacy-guard.js",
+    "build": "node scripts/pack.js"
   },
-  "engines": {"node": ">=20"}
+  "engines": {
+    "node": ">=20"
+  }
 }

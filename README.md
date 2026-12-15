@@ -1,5 +1,7 @@
 # Project Tracking
 
+[![CI](https://github.com/RonaldoMudiwa/Project-Tracking/actions/workflows/ci.yml/badge.svg)](https://github.com/RonaldoMudiwa/Project-Tracking/actions/workflows/ci.yml)
+
 Project Tracking studies human movement in consented recordings, one module at a time. It starts with typing. Handwriting, lip, eye, facial and body movement are planned next. See the [roadmap](ROADMAP.md).
 
 ## Module 1: ThumbTrace
@@ -76,7 +78,8 @@ Edit the source files and reload `index.html`. Regenerate a standalone copy unde
 | `reference/` and `scripts/replay.js` | Recovered replay templates, saved contour method and offline reconstruction. |
 | `scripts/verify.js` | Optional private regression test using the two pilot clips. |
 | `tests/` | Local, dependency-free tests using artificial data. |
-| `.github/workflows/check.yml` | Optional automated tests when hosted on GitHub. |
+| `.github/workflows/ci.yml` | Privacy guard, tests on Node 20 and 22, and standalone build on every pull request. |
+| `.github/workflows/release.yml` | Publishes the standalone app as a GitHub release when a `v*.*.*` tag is pushed. |
 
 ## Keep a backup
 

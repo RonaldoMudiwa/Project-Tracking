@@ -1,3 +1,14 @@
+# Workflow
+
+`main` is protected. Nothing is pushed to it directly.
+
+1. Branch from the latest `main` with a prefix: `feat/`, `fix/`, `docs/`, `ci/` or `chore/`.
+2. Commit small, focused changes with clear messages.
+3. Push the branch and open a pull request. Fill in the template.
+4. CI must pass: privacy guard, tests on Node 20 and 22, and the standalone build.
+5. Squash-merge, then delete the branch.
+6. To release, update `version` in `package.json` and `CHANGELOG.md` through a pull request, then push an annotated tag such as `v0.2.0` on `main`. The release pipeline tests, builds and publishes the standalone app.
+
 # A daily development loop
 
 1. Start with `git status` and create a descriptive branch. Choose one measurable change.
