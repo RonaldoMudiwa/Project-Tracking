@@ -7,7 +7,7 @@
 3. Push the branch and open a pull request. Fill in the template.
 4. CI must pass: privacy guard, tests on Node 20 and 22, and the standalone build.
 5. Squash-merge, then delete the branch.
-6. To release, update `version` in `package.json` and `CHANGELOG.md` through a pull request, then push an annotated tag such as `v0.2.0` on `main`. The release pipeline tests, builds and publishes the standalone app.
+6. To release, update `version` in `package.json` and `CHANGELOG.md` through a pull request, then either push an annotated tag such as `v0.2.0` on `main`, or use **Releases → Draft a new release** on GitHub with a new tag targeting `main`. The release pipeline tests, builds and attaches the standalone app.
 
 # A daily development loop
 

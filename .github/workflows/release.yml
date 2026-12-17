@@ -3,9 +3,15 @@ name: Release
 on:
   push:
     tags: ['v*.*.*']
+  release:
+    types: [published]
 
 permissions:
   contents: write
+
+concurrency:
+  group: release-${{ github.ref_name }}
+  cancel-in-progress: false
 
 jobs:
   release:
@@ -29,5 +35,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" "exports/ThumbTrace-${GITHUB_REF_NAME}.html" \
-            --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --notes-from-tag --verify-tag
+          file="exports/ThumbTrace-${GITHUB_REF_NAME}.html"
+          if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            # Release was drafted in the GitHub UI: attach the tested build to it.
+            gh release upload "$GITHUB_REF_NAME" "$file" --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" "$file" \
+              --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --notes-from-tag --verify-tag
+          fi
